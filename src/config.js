@@ -58,6 +58,7 @@ export function loadSettings() {
       headless: boolean('HEADLESS', true),
       navigationTimeoutMs: integer('NAVIGATION_TIMEOUT_MS', 20_000),
       outputDirectory: process.env.OUTPUT_DIR?.trim() || 'output',
+      browserChannel: process.env.PLAYWRIGHT_CHANNEL?.trim() || '',
     },
   };
 }
