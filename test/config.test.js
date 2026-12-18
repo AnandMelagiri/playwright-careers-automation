@@ -13,7 +13,7 @@ test.after(() => {
 
 test('loads selectors, filters, and runtime settings', () => {
   Object.assign(process.env, {
-    TARGET_URL: 'https://example.test/careers',
+    TARGET_URL: 'https://www.accenture.com/in-en/careers/jobsearch',
     JOB_CARD_SELECTOR: '.card',
     JOB_TITLE_SELECTOR: '.title',
     JOB_LOCATION_SELECTOR: '.location',
