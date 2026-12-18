@@ -18,7 +18,7 @@ export async function collectJobsFromPage(page, settings) {
 
 export async function collectJobs(settings, { headed = !settings.runtime.headless, debugDirectory }) {
   const launchOptions = { headless: !headed };
-  const browserChannel = process.env.PLAYWRIGHT_CHANNEL?.trim();
+  const browserChannel = settings.runtime.browserChannel;
   if (browserChannel) launchOptions.channel = browserChannel;
 
   const browser = await chromium.launch(launchOptions);

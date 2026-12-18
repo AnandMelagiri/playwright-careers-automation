@@ -2,7 +2,7 @@
 
 I built this project to practice putting together a maintainable Playwright framework. It reads job listings from a public careers page, filters the results, keeps track of jobs seen on previous runs, and writes CSV and Excel reports.
 
-The site selectors are kept in `.env`, so the same code can be used with different careers pages. This project only reads public pages; it does not log in or submit applications.
+The site selectors are kept in `.env`, so the same code can be used with different careers pages. No company-specific selectors are stored in the source code. This project only reads public pages; it does not log in or submit applications.
 
 Main parts of the project:
 
@@ -70,7 +70,7 @@ KEYWORDS=automation,qa
 LOCATIONS=india
 ```
 
-Each careers site has different HTML. Use the browser developer tools to inspect one complete job card and find the selectors for its title, location, date, and link. Only use pages you are allowed to automate, and prefer an official API when one is available.
+Each careers site has different HTML, so there is no single CSS selector that works everywhere. Use the browser developer tools to inspect one complete job card and find the selectors for its title, location, date, and link. Only the values in `.env` need to change when you switch sites; the JavaScript framework stays the same. Only use pages you are allowed to automate, and prefer an official API when one is available.
 
 Run the collector:
 
@@ -96,6 +96,7 @@ Reports are written to `output/`. The list of previously seen jobs is stored in 
 | `HEADLESS` | No | `true` | Headless browser mode |
 | `NAVIGATION_TIMEOUT_MS` | No | `20000` | Positive timeout in milliseconds |
 | `OUTPUT_DIR` | No | `output` | Report and history directory |
+| `PLAYWRIGHT_CHANNEL` | No | `chrome` | Installed browser channel when bundled Chromium cannot launch |
 
 ## GitHub Actions
 
