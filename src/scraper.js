@@ -17,7 +17,11 @@ export async function collectJobsFromPage(page, settings) {
 }
 
 export async function collectJobs(settings, { headed = !settings.runtime.headless, debugDirectory }) {
-  const browser = await chromium.launch({ headless: !headed });
+  const launchOptions = { headless: !headed };
+  const browserChannel = process.env.PLAYWRIGHT_CHANNEL?.trim();
+  if (browserChannel) launchOptions.channel = browserChannel;
+
+  const browser = await chromium.launch(launchOptions);
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.setDefaultTimeout(settings.runtime.navigationTimeoutMs);
 

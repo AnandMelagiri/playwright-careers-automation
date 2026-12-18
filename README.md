@@ -55,6 +55,8 @@ $env:PLAYWRIGHT_CHANNEL = "chrome"
 npm run test:e2e
 ```
 
+The same setting is used by the careers collector, so keep it set before running `npm start` on machines where bundled Chromium cannot launch.
+
 To run the collector against a real careers page, edit `.env` and set the page URL and CSS selectors. For example:
 
 ```env
