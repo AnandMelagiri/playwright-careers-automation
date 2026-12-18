@@ -1,16 +1,16 @@
 # Playwright Careers Automation
 
-Portfolio-ready browser automation framework built with Node.js and Playwright. It collects public careers listings, applies configurable filters, detects newly seen roles, and creates CSV and Excel reports.
+I built this project to practice putting together a maintainable Playwright framework. It reads job listings from a public careers page, filters the results, keeps track of jobs seen on previous runs, and writes CSV and Excel reports.
 
-The project demonstrates the practices expected from an automation engineer with around three years of experience:
+The site selectors are kept in `.env`, so the same code can be used with different careers pages. This project only reads public pages; it does not log in or submit applications.
 
-- Page Object Model for browser interaction
-- Data-driven selectors and filters through environment configuration
-- Deterministic unit and end-to-end tests
-- Duplicate detection and persisted testable state
-- Failure screenshots and HTML debug artifacts
-- CI execution with Playwright browser installation and report artifacts
-- Readable test design with positive and edge-case coverage
+Main parts of the project:
+
+- Playwright with a Page Object for the careers page
+- Node.js unit tests for configuration, filtering, history, and reports
+- Browser tests using a local HTML fixture
+- Screenshots and saved HTML when a collection fails
+- GitHub Actions for running the checks on every push and pull request
 
 ## Architecture
 
@@ -29,9 +29,9 @@ test/
   └── *.test.js              unit tests for config, filtering, history, and reports
 ```
 
-## Quick start
+## Setup
 
-Requirements: Node.js 22+.
+You need Node.js 22 or newer.
 
 ```powershell
 npm install
@@ -39,9 +39,7 @@ npx playwright install chromium
 Copy-Item .env.example .env
 ```
 
-Configure `.env` with a public careers page and its selectors. Only automate pages you are authorized to access and whose terms permit this use. Prefer an official API when one is available.
-
-Run the checks:
+The browser tests do not need a real website or `.env` file. Run them first to check the installation:
 
 ```powershell
 npm test                 # unit tests + Playwright browser tests
@@ -50,21 +48,36 @@ npm run test:e2e         # Playwright tests only
 npm run lint             # JavaScript syntax validation
 ```
 
-If a local machine has a managed Playwright browser policy, an installed Chrome or Edge channel can be selected without changing the tests:
+If Playwright cannot start its bundled browser on your machine, you can use an installed Chrome browser:
 
 ```powershell
 $env:PLAYWRIGHT_CHANNEL = "chrome"
 npm run test:e2e
 ```
 
-Run the collector after setting the target selectors:
+To run the collector against a real careers page, edit `.env` and set the page URL and CSS selectors. For example:
+
+```env
+TARGET_URL=https://careers.example.com/jobs
+JOB_CARD_SELECTOR=.job-card
+JOB_TITLE_SELECTOR=.job-title
+JOB_LOCATION_SELECTOR=.job-location
+JOB_DATE_SELECTOR=.job-date
+JOB_LINK_SELECTOR=a
+KEYWORDS=automation,qa
+LOCATIONS=india
+```
+
+Each careers site has different HTML. Use the browser developer tools to inspect one complete job card and find the selectors for its title, location, date, and link. Only use pages you are allowed to automate, and prefer an official API when one is available.
+
+Run the collector:
 
 ```powershell
 npm start
 npm run start:headed     # useful while discovering selectors
 ```
 
-Reports are written to `output/`. If collection fails, the run stores a screenshot and the captured page HTML under `output/debug/<run-id>/`.
+Reports are written to `output/`. The list of previously seen jobs is stored in `output/seen-jobs.json`. If collection fails, a screenshot and the captured page HTML are saved under `output/debug/<run-id>/`.
 
 ## Configuration
 
@@ -84,14 +97,10 @@ Reports are written to `output/`. If collection fails, the run stores a screensh
 
 ## GitHub Actions
 
-Every push to `main`/`master` and every pull request runs:
+The workflow in `.github/workflows/ci.yml` runs on pushes to `main` or `master` and on pull requests. It:
 
 1. Node.js 22 setup and dependency installation
 2. Playwright Chromium installation
 3. JavaScript syntax checks
 4. Unit and browser test suites
-5. Playwright HTML report upload, including failure traces when available
-
-## Portfolio talking points
-
-This project is intentionally small enough to understand but shows practical automation ownership: isolating browser lifecycle from page behavior, validating configuration early, keeping tests deterministic, preserving useful failure evidence, and making the same suite runnable locally and in CI.
+5. Uploads the Playwright HTML report when the run finishes
